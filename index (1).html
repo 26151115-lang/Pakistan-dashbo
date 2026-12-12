@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerHub - CV, Jobs, Email, Business</title>
+<style>
+  :root{--primary:#2563eb;--dark:#0f172a;--bg:#f1f5f9;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:10}
+  .bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;flex-wrap:wrap;gap:8px}
+  .logo{font-weight:700;font-size:1.3rem}
+  .logo span{color:#60a5fa}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:none;border:0;color:#cbd5e1;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.95rem}
+  nav button:hover{background:#1e293b;color:#fff}
+  nav button.active{background:var(--primary);color:#fff}
+  main{max-width:1100px;margin:auto;padding:24px 20px 60px}
+  section{display:none}
+  section.active{display:block}
+  h2{font-size:1.6rem;margin-bottom:4px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+  input,textarea,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;background:#fff}
+  input:focus,textarea:focus,select:focus{outline:2px solid #93c5fd;border-color:var(--primary)}
+  textarea{min-height:90px;resize:vertical}
+  .btn{background:var(--primary);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600;margin-top:14px}
+  .btn:hover{background:#1d4ed8}
+  .btn.alt{background:#e2e8f0;color:var(--text)}
+  .btn.danger{background:#fee2e2;color:#b91c1c;padding:6px 10px;margin:0;font-size:.8rem}
+  .hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:16px;padding:48px 28px;margin-bottom:24px}
+  .hero h1{font-size:2rem;margin-bottom:8px}
+  .hero p{opacity:.9;max-width:560px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .tile{cursor:pointer;transition:.15s}
+  .tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .tile .ic{font-size:1.8rem}
+  .tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:.75rem;padding:2px 10px;border-radius:99px;margin-right:6px}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .toolbar input,.toolbar select{flex:1;min-width:160px}
+  /* CV preview */
+  #cvPreview{background:#fff;border:1px solid var(--border);border-radius:12px;padding:32px;min-height:400px}
+  #cvPreview h1{font-size:1.8rem;color:var(--primary)}
+  #cvPreview h3{border-bottom:2px solid var(--primary);margin:18px 0 6px;font-size:1rem;text-transform:uppercase;letter-spacing:.05em}
+  #cvPreview p,#cvPreview li{white-space:pre-wrap;font-size:.92rem}
+  .mail{border-bottom:1px solid var(--border);padding:12px 0}
+  .mail:last-child{border:0}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;display:none}
+  footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
+  @media print{header,.no-print,footer{display:none!important}body{background:#fff}section{display:none!important}section#cv{display:block!important}#cvPreview{border:0}.cvform{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">Career<span>Hub</span></div>
+    <nav id="nav">
+      <button data-go="home" class="active">Home</button>
+      <button data-go="cv">CV</button>
+      <button data-go="jobs">Jobs</button>
+      <button data-go="email">Email</button>
+      <button data-go="business">Business</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <h1>Your career, jobs and business in one place</h1>
+    <p>Build your CV, find or post jobs, send emails, list your business and get in touch &mdash; all from one simple website.</p>
+  </div>
+  <div class="tiles">
+    <div class="card tile" data-go="cv"><div class="ic">📄</div><h3>CV Builder</h3><p class="sub">Create a CV and save it as PDF.</p></div>
+    <div class="card tile" data-go="jobs"><div class="ic">💼</div><h3>Jobs</h3><p class="sub">Browse, search and post jobs.</p></div>
+    <div class="card tile" data-go="email"><div class="ic">✉️</div><h3>Email</h3><p class="sub">Write emails and keep a mailbox.</p></div>
+    <div class="card tile" data-go="business"><div class="ic">🏢</div><h3>Business</h3><p class="sub">Showcase and discover businesses.</p></div>
+    <div class="card tile" data-go="contact"><div class="ic">📞</div><h3>Contact</h3><p class="sub">Send us a message.</p></div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <h2>CV Builder</h2>
+  <p class="sub">Fill in the form. Your CV updates live on the right. Click “Download PDF” and choose “Save as PDF”.</p>
+  <div class="grid">
+    <div class="card cvform">
+      <label>Full name</label><input id="cvName" placeholder="Ali Khan">
+      <label>Job title</label><input id="cvTitle" placeholder="Web Developer">
+      <label>Email</label><input id="cvEmail" placeholder="ali@example.com">
+      <label>Phone</label><input id="cvPhone" placeholder="+92 300 1234567">
+      <label>City / Address</label><input id="cvAddr" placeholder="Islamabad, Pakistan">
+      <label>Summary</label><textarea id="cvSummary" placeholder="Short professional summary..."></textarea>
+      <label>Experience</label><textarea id="cvExp" placeholder="Company - Role (2022-2024)&#10;- What you did"></textarea>
+      <label>Education</label><textarea id="cvEdu" placeholder="BS Computer Science - University (2018-2022)"></textarea>
+      <label>Skills (comma separated)</label><input id="cvSkills" placeholder="HTML, CSS, JavaScript">
+      <label>Languages</label><input id="cvLang" placeholder="English, Urdu">
+      <button class="btn" onclick="window.print()">Download PDF</button>
+      <button class="btn alt" onclick="saveCV()">Save in browser</button>
+    </div>
+    <div id="cvPreview"></div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <h2>Jobs</h2>
+  <p class="sub">Search available jobs or post a new one.</p>
+  <div class="toolbar">
+    <input id="jobSearch" placeholder="Search by title, company or city...">
+    <select id="jobType">
+      <option value="">All types</option>
+      <option>Full-time</option><option>Part-time</option><option>Remote</option><option>Internship</option><option>Contract</option>
+    </select>
+  </div>
+  <div class="grid">
+    <div id="jobList"></div>
+    <div class="card">
+      <h3>Post a job</h3>
+      <label>Job title</label><input id="jTitle">
+      <label>Company</label><input id="jCompany">
+      <label>City</label><input id="jCity">
+      <label>Type</label>
+      <select id="jType"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Internship</option><option>Contract</option></select>
+      <label>Salary</label><input id="jSalary" placeholder="e.g. PKR 80,000 / month">
+      <label>Apply email</label><input id="jEmail">
+      <label>Description</label><textarea id="jDesc"></textarea>
+      <button class="btn" onclick="addJob()">Post job</button>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL -->
+<section id="email">
+  <h2>Email</h2>
+  <p class="sub">Compose an email (opens your email app) and keep a copy in your Sent box.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Compose</h3>
+      <label>To</label><input id="mTo" type="email" placeholder="someone@example.com">
+      <label>Subject</label><input id="mSub">
+      <label>Message</label><textarea id="mBody" style="min-height:160px"></textarea>
+      <button class="btn" onclick="sendMail()">Send</button>
+    </div>
+    <div class="card">
+      <div class="row"><h3>Sent box</h3><button class="btn danger" onclick="clearMail()">Clear</button></div>
+      <div id="mailList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <h2>Business</h2>
+  <p class="sub">Discover local businesses or list your own.</p>
+  <div class="toolbar"><input id="bizSearch" placeholder="Search businesses..."></div>
+  <div class="grid">
+    <div id="bizList"></div>
+    <div class="card">
+      <h3>List your business</h3>
+      <label>Business name</label><input id="bName">
+      <label>Category</label><input id="bCat" placeholder="Restaurant, IT, Shop...">
+      <label>City</label><input id="bCity">
+      <label>Phone</label><input id="bPhone">
+      <label>Email</label><input id="bEmail">
+      <label>About</label><textarea id="bAbout"></textarea>
+      <button class="btn" onclick="addBiz()">Add business</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="sub">We would love to hear from you.</p>
+  <div class="grid">
+    <div class="card">
+      <label>Your name</label><input id="cName">
+      <label>Your email</label><input id="cEmail" type="email">
+      <label>Message</label><textarea id="cMsg" style="min-height:140px"></textarea>
+      <button class="btn" onclick="sendContact()">Send message</button>
+    </div>
+    <div class="card">
+      <h3>Get in touch</h3>
+      <p style="margin-top:10px">📧 info@yourwebsite.com</p>
+      <p>📞 +92 300 0000000</p>
+      <p>📍 Islamabad, Pakistan</p>
+      <p class="sub" style="margin-top:14px">Edit these details in the file (search for “yourwebsite.com”).</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>&copy; <span id="yr"></span> CareerHub. All rights reserved.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTACT_EMAIL = "info@yourwebsite.com"; // change this to your real email
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(k,def){try{return JSON.parse(localStorage.getItem(k))||def}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2500)}
+$("yr").textContent = new Date().getFullYear();
+
+/* Navigation */
+function go(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t)go(t.dataset.go)});
+
+/* CV */
+const cvFields=["cvName","cvTitle","cvEmail","cvPhone","cvAddr","cvSummary","cvExp","cvEdu","cvSkills","cvLang"];
+function renderCV(){
+  const v=id=>esc($(id).value.trim());
+  const sec=(t,c)=>c?`<h3>${t}</h3><p>${c}</p>`:"";
+  const skills=$("cvSkills").value.split(",").map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join("");
+  const contact=[v("cvEmail"),v("cvPhone"),v("cvAddr")].filter(Boolean).join(" • ");
+  $("cvPreview").innerHTML=`<h1>${v("cvName")||"Your Name"}</h1><div style="color:#64748b">${v("cvTitle")||"Your Job Title"}</div><div style="font-size:.85rem;margin-top:4px">${contact}</div>`+
+    sec("Summary",v("cvSummary"))+sec("Experience",v("cvExp"))+sec("Education",v("cvEdu"))+(skills?`<h3>Skills</h3><p>${skills}</p>`:"")+sec("Languages",v("cvLang"));
+}
+function saveCV(){const d={};cvFields.forEach(f=>d[f]=$(f).value);save("cv",d);toast("CV saved in this browser")}
+(function(){const d=load("cv",{});cvFields.forEach(f=>{if(d[f])$(f).value=d[f];$(f).addEventListener("input",renderCV)});renderCV()})();
+
+/* Jobs */
+const defaultJobs=[
+  {title:"Frontend Developer",company:"TechNova",city:"Islamabad",type:"Full-time",salary:"PKR 150,000 / month",email:"jobs@technova.example",desc:"Build modern web interfaces with HTML, CSS and JavaScript."},
+  {title:"Digital Marketing Executive",company:"BrightAds",city:"Lahore",type:"Remote",salary:"PKR 90,000 / month",email:"hr@brightads.example",desc:"Manage social media campaigns and SEO."},
+  {title:"Accounts Assistant",company:"Alpha Traders",city:"Karachi",type:"Part-time",salary:"PKR 50,000 / month",email:"careers@alpha.example",desc:"Handle daily bookkeeping and invoices."}
+];
+let jobs=load("jobs",defaultJobs);
+function renderJobs(){
+  const q=$("jobSearch").value.toLowerCase(),t=$("jobType").value;
+  const list=jobs.map((j,i)=>({...j,i})).filter(j=>(!t||j.type===t)&&(`${j.title} ${j.company} ${j.city}`.toLowerCase().includes(q)));
+  $("jobList").innerHTML=list.length?list.map(j=>`
+    <div class="card"><div class="row"><div><h3>${esc(j.title)}</h3><div class="sub" style="margin:0">${esc(j.company)} • ${esc(j.city)}</div></div><span class="tag">${esc(j.type)}</span></div>
+    <p style="margin:8px 0">${esc(j.desc)}</p><strong>${esc(j.salary)}</strong><br>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="mailto:${esc(j.email)}?subject=${encodeURIComponent("Application: "+j.title)}">Apply</a>
+    <button class="btn danger" onclick="delJob(${j.i})">Delete</button></div>`).join(""):'<div class="card">No jobs found.</div>';
+}
+function addJob(){
+  const j={title:$("jTitle").value.trim(),company:$("jCompany").value.trim(),city:$("jCity").value.trim(),type:$("jType").value,salary:$("jSalary").value.trim(),email:$("jEmail").value.trim(),desc:$("jDesc").value.trim()};
+  if(!j.title||!j.company){toast("Please enter job title and company");return}
+  jobs.unshift(j);save("jobs",jobs);renderJobs();toast("Job posted");
+  ["jTitle","jCompany","jCity","jSalary","jEmail","jDesc"].forEach(i=>$(i).value="");
+}
+function delJob(i){jobs.splice(i,1);save("jobs",jobs);renderJobs()}
+$("jobSearch").addEventListener("input",renderJobs);$("jobType").addEventListener("change",renderJobs);renderJobs();
+
+/* Email */
+let mails=load("mails",[]);
+function renderMail(){
+  $("mailList").innerHTML=mails.length?mails.map(m=>`<div class="mail"><strong>${esc(m.subject||"(no subject)")}</strong><div class="sub" style="margin:0">To: ${esc(m.to)} • ${esc(m.date)}</div><p>${esc(m.body)}</p></div>`).join(""):'<p class="sub">No emails yet.</p>';
+}
+function sendMail(){
+  const to=$("mTo").value.trim(),subject=$("mSub").value.trim(),body=$("mBody").value.trim();
+  if(!to||!body){toast("Please enter recipient and message");return}
+  mails.unshift({to,subject,body,date:new Date().toLocaleString()});save("mails",mails);renderMail();
+  window.location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  ["mTo","mSub","mBody"].forEach(i=>$(i).value="");
+}
+function clearMail(){mails=[];save("mails",mails);renderMail()}
+renderMail();
+
+/* Business */
+const defaultBiz=[
+  {name:"Spice Garden",cat:"Restaurant",city:"Islamabad",phone:"+92 300 1111111",email:"hello@spicegarden.example",about:"Family restaurant serving traditional Pakistani food."},
+  {name:"CodeCraft Studio",cat:"IT Services",city:"Lahore",phone:"+92 321 2222222",email:"team@codecraft.example",about:"Websites, mobile apps and software for small businesses."}
+];
+let biz=load("biz",defaultBiz);
+function renderBiz(){
+  const q=$("bizSearch").value.toLowerCase();
+  const list=biz.map((b,i)=>({...b,i})).filter(b=>`${b.name} ${b.cat} ${b.city}`.toLowerCase().includes(q));
+  $("bizList").innerHTML=list.length?list.map(b=>`
+    <div class="card"><div class="row"><h3>${esc(b.name)}</h3><span class="tag">${esc(b.cat)}</span></div>
+    <div class="sub" style="margin:0">📍 ${esc(b.city)}</div><p style="margin:8px 0">${esc(b.about)}</p>
+    <div>📞 ${esc(b.phone)}</div><div>✉️ <a href="mailto:${esc(b.email)}">${esc(b.email)}</a></div>
+    <button class="btn danger" style="margin-top:10px" onclick="delBiz(${b.i})">Delete</button></div>`).join(""):'<div class="card">No businesses found.</div>';
+}
+function addBiz(){
+  const b={name:$("bName").value.trim(),cat:$("bCat").value.trim(),city:$("bCity").value.trim(),phone:$("bPhone").value.trim(),email:$("bEmail").value.trim(),about:$("bAbout").value.trim()};
+  if(!b.name){toast("Please enter business name");return}
+  biz.unshift(b);save("biz",biz);renderBiz();toast("Business added");
+  ["bName","bCat","bCity","bPhone","bEmail","bAbout"].forEach(i=>$(i).value="");
+}
+function delBiz(i){biz.splice(i,1);save("biz",biz);renderBiz()}
+$("bizSearch").addEventListener("input",renderBiz);renderBiz();
+
+/* Contact */
+function sendContact(){
+  const n=$("cName").value.trim(),e=$("cEmail").value.trim(),m=$("cMsg").value.trim();
+  if(!n||!e||!m){toast("Please fill all fields");return}
+  window.location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Message from "+n)}&body=${encodeURIComponent(m+"\n\nFrom: "+n+" ("+e+")")}`;
+}
+</script>
+</body>
+</html>
